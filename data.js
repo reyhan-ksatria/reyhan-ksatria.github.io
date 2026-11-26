@@ -201,7 +201,7 @@ const bundle = {
     whatsapp: "6289603017924",
     tiers: [
         { name: "Basic", projects: 10, price: 99000, available: true, includes: ["10 complete project folders", "A structured README for every project", "Access to the Google Drive folder", "Access to the WhatsApp discussion group"] },
-        { name: "Standard", projects: 20, price: 149000, available: true, best: true, includes: ["Everything in Basic", "10 additional project folders", "A structured README for every project", "Access to the Google Drive folder", "Access to the WhatsApp discussion group"] },
+        { name: "Standard", projects: 20, price: 149000, available: true, best: true, includes: ["20 complete project folders", "A structured README for every project", "Access to the Google Drive folder", "Access to the WhatsApp discussion group"] },
         { name: "Pro", projects: 40, price: 249000, available: false },
         { name: "Premium", projects: 60, price: 399000, available: false },
         { name: "Ultimate", projects: 100, price: 599000, available: false }
