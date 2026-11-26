@@ -49,10 +49,10 @@ const skills = [
     { title: "LaTeX", uses: ["Mathematical Writing", "Course Modules", "Competition Problem Sets"] }
 ];
 
-// Certificates listed newest first; file is an image shown in the lightbox, a PDF, or a web page opened in a new tab, linkLabel overrides the default link text, items lists exams as a code and subject name, with the codes shown as one segmented pill beside the title, and an empty file hides the link
+// Certificates listed newest first; file is an image shown in the lightbox, a list of images shown there as pages, a PDF, or a web page opened in a new tab, linkLabel overrides the default link text, items lists exams as a code and subject name, with the codes shown as one segmented pill beside the title, and an empty file hides the link
 const certificates = [
     { title: "Kaggle Notebooks Expert", issuer: "Kaggle", file: "https://www.kaggle.com/reyhanksatria", linkLabel: "View profile" },
-    { title: "ASAI Exams Passed", issuer: "Persatuan Aktuaris Indonesia (PAI)", items: [{ code: "A10", name: "Financial Mathematics" }, { code: "A20", name: "Probability and Statistics" }, { code: "A30", name: "Economics" }, { code: "A40", name: "Accounting" }, { code: "A60", name: "Actuarial Mathematics" }], file: "files/asai.png" },
+    { title: "ASAI Exams Passed", issuer: "Persatuan Aktuaris Indonesia (PAI)", items: [{ code: "A10", name: "Financial Mathematics" }, { code: "CF2", name: "Probability and Statistics" }, { code: "A30", name: "Economics" }, { code: "A40", name: "Accounting" }, { code: "TA3", name: "Actuarial Mathematics" }], file: ["files/asai-1.png", "files/asai-2.png"] },
     { title: "PEMNAS UB 2025 Problem Setting Team", issuer: "Universitas Brawijaya", file: "files/pemnas-2025.png" },
     { title: "PEMNAS UB 2024 Problem Setting Team", issuer: "Universitas Brawijaya", file: "files/pemnas-2024.png" },
     { title: "Finalist LMNas UGM 2021", issuer: "Universitas Gadjah Mada", file: "files/lmnas-2021.png" },
@@ -200,8 +200,8 @@ const bfgsB = [
 const bundle = {
     whatsapp: "6289603017924",
     tiers: [
-        { name: "Basic", projects: 10, price: 99000, available: true, includes: ["10 complete project folders", "A structured README for every project", "Access to the Google Drive folder"] },
-        { name: "Standard", projects: 20, price: 149000, available: true, best: true, includes: ["Everything in Basic", "10 additional project folders", "A structured README for every project", "Access to the Google Drive folder"] },
+        { name: "Basic", projects: 10, price: 99000, available: true, includes: ["10 complete project folders", "A structured README for every project", "Access to the Google Drive folder", "Access to the WhatsApp discussion group"] },
+        { name: "Standard", projects: 20, price: 149000, available: true, best: true, includes: ["Everything in Basic", "10 additional project folders", "A structured README for every project", "Access to the Google Drive folder", "Access to the WhatsApp discussion group"] },
         { name: "Pro", projects: 40, price: 249000, available: false },
         { name: "Premium", projects: 60, price: 399000, available: false },
         { name: "Ultimate", projects: 100, price: 599000, available: false }

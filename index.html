@@ -305,12 +305,13 @@
             </div>
         </dialog>
 
-        <!-- Lightbox that shows a certificate image above the page -->
+        <!-- Lightbox that shows a certificate image above the page, with a pager for certificates of several pages -->
         <dialog class="lightbox" id="lightbox" aria-label="Certificate">
             <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
             <figure>
                 <img id="lightbox-img" alt="">
                 <p class="lightbox-missing" id="lightbox-missing" hidden>The certificate image is not available yet.</p>
+                <div class="lightbox-pager" id="lightbox-pager" hidden><button type="button" id="lightbox-prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="lightbox-page"></span><button type="button" id="lightbox-next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
                 <figcaption id="lightbox-caption"></figcaption>
             </figure>
         </dialog>

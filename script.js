@@ -109,7 +109,7 @@ const medalIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13.6L
 function renderExperience() {
     $("experience-list").innerHTML = experience.map(x => `<li><h3>${x.title}${x.role ? `<span class="role-tag">${x.role}</span>` : ""}</h3><p>${x.detail}</p>${x.period ? `<time>${x.period}</time>` : ""}</li>`).join("");
     $("skill-list").innerHTML = skills.map(k => `<article class="card skill"><svg class="field-icon" viewBox="0 0 24 24" aria-hidden="true">${skillIcons[k.title] || skillIcons.Python}</svg><h4>${k.title}</h4><ul class="chips">${k.uses.map(u => `<li>${u}</li>`).join("")}</ul></article>`).join("");
-    $("cert-list").innerHTML = certificates.map(c => `<article class="card cert"><div class="cert-stub">${medalIcon}</div><div class="cert-body"><div class="cert-head"><h4>${c.title}</h4>${c.items ? `<ul class="cert-pill">${c.items.map(i => `<li title="${i.name}">${i.code}</li>`).join("")}</ul>` : ""}</div><p>${c.issuer}</p>${c.file ? `<a href="${c.file}"${linkAttrs(c.file)} class="text-link">${c.linkLabel || "View certificate"}</a>` : ""}</div></article>`).join("");
+    $("cert-list").innerHTML = certificates.map(c => `<article class="card cert"><div class="cert-stub">${medalIcon}</div><div class="cert-body"><div class="cert-head"><h4>${c.title}</h4>${c.items ? `<ul class="cert-pill">${c.items.map(i => `<li title="${i.name}">${i.code}</li>`).join("")}</ul>` : ""}</div><p>${c.issuer}</p>${c.file ? `<a href="${[].concat(c.file)[0]}"${linkAttrs([].concat(c.file)[0])} class="text-link">${c.linkLabel || "View certificate"}</a>` : ""}</div></article>`).join("");
     $("skill-count").textContent = skills.length; $("cert-count").textContent = certificates.length;
 }
 
@@ -139,21 +139,33 @@ dlGo.addEventListener("click", () => dlConfirm.close());
 $("dl-cancel").addEventListener("click", () => dlConfirm.close());
 dlConfirm.addEventListener("click", e => { if (e.target === dlConfirm) dlConfirm.close(); });
 
-// Certificate images open in a lightbox above the page, closed by the button, a click outside the image, or Esc; PDFs and web pages keep opening in a new tab
-const lightbox = $("lightbox"), lbImg = $("lightbox-img"), lbMissing = $("lightbox-missing"), isImage = href => /\.(png|jpe?g|webp)$/i.test(href);
+// Certificate images open in a lightbox above the page, closed by the button, a click outside the image, or Esc, with a pager shown only for certificates of several pages; PDFs and web pages keep opening in a new tab
+const lightbox = $("lightbox"), lbImg = $("lightbox-img"), lbMissing = $("lightbox-missing"), lbPager = $("lightbox-pager"), lbPrev = $("lightbox-prev"), lbNext = $("lightbox-next"), isImage = href => /\.(png|jpe?g|webp)$/i.test(href), pagesOf = c => [].concat(c.file);
+let lbPages = [], lbPage = 0, lbTitle = "";
+
+// Show one page of the open certificate, keep the arrows dimmed at either end, and hand focus to the other arrow when the focused one is dimmed
+function showPage(i) {
+    lbPage = Math.max(0, Math.min(lbPages.length - 1, i));
+    lbMissing.hidden = true; lbImg.hidden = false; lbImg.src = lbPages[lbPage]; lbImg.alt = lbPages.length > 1 ? `${lbTitle} certificate, page ${lbPage + 1}` : `${lbTitle} certificate`;
+    $("lightbox-page").textContent = `Page ${lbPage + 1} of ${lbPages.length}`; lbPrev.disabled = lbPage === 0; lbNext.disabled = lbPage === lbPages.length - 1;
+    if (document.activeElement?.disabled) (lbPrev.disabled ? lbNext : lbPrev).focus();
+}
 function openLightbox(c) {
-    lbMissing.hidden = true; lbImg.hidden = false; lbImg.alt = `${c.title} certificate`; lbImg.src = c.file;
+    lbPages = pagesOf(c); lbTitle = c.title; lbPager.hidden = lbPages.length < 2; showPage(0);
     $("lightbox-caption").textContent = `${c.title} · ${c.issuer}`;
     lightbox.showModal(); $("lightbox-close").focus();
 }
 lbImg.addEventListener("error", () => { lbImg.hidden = true; lbMissing.hidden = false; });
 $("lightbox-close").addEventListener("click", () => lightbox.close());
+lbPrev.addEventListener("click", () => showPage(lbPage - 1));
+lbNext.addEventListener("click", () => showPage(lbPage + 1));
+lightbox.addEventListener("keydown", e => { if (lbPages.length > 1 && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { e.preventDefault(); showPage(lbPage + (e.key === "ArrowRight" ? 1 : -1)); } });
 lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
 lightbox.addEventListener("close", () => lbImg.removeAttribute("src"));
 $("cert-list").addEventListener("click", e => {
     const link = e.target.closest("a[href]"), card = e.target.closest(".cert"); if (!link || !card) return;
     const c = certificates[[...card.parentNode.children].indexOf(card)];
-    if (c && isImage(c.file) && lightbox.showModal) { e.preventDefault(); openLightbox(c); }
+    if (c && isImage(pagesOf(c)[0]) && lightbox.showModal) { e.preventDefault(); openLightbox(c); }
 });
 
 // The GPA ring fills once the ring itself scrolls into view, so a tall stack of cards on phones still triggers it, or right away when motion is reduced
