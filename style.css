@@ -681,11 +681,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .tier-count { margin-top: 14px; color: var(--muted); }
 .tier-price { margin-top: 8px; font: 700 40px/1 var(--display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .tier-list { display: grid; gap: 12px; margin: 22px 0 26px; padding-top: 20px; border-top: 1px dashed color-mix(in srgb, var(--peach) 35%, var(--card-line)); list-style: none; }
-.tier-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.5; }
+.tier-list li { display: flex; align-items: center; gap: 12px; font-size: 15px; line-height: 1.5; }
 .tier-list li.is-sum { margin: -4px -10px 2px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--peach) 12%, transparent); font-weight: 600; }
-.perk-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; margin-top: -3px; border-radius: 9px; background: color-mix(in srgb, var(--peach) 16%, transparent); color: color-mix(in srgb, var(--peach) 80%, var(--ink)); }
+.perk-icon { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: color-mix(in srgb, var(--peach) 16%, transparent); color: color-mix(in srgb, var(--peach) 80%, var(--ink)); }
 .perk-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.perk-text b { font-weight: 700; color: color-mix(in srgb, var(--rose) 70%, var(--ink)); }
+.perk-text b { font-weight: 700; font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--rose) 70%, var(--ink)); }
 .tier-buy { justify-content: center; gap: 10px; margin-top: auto; }
 .tier-buy .cart { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .tier-buy .cart .grid { stroke-width: 1.15; }
